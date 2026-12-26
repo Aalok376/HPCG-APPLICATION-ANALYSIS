@@ -1,0 +1,18 @@
+Rank   Total(s)   MPI(s)   Compute(s)   MPI %
+   0      32.77     0.06        32.72     0.2
+
+By MPI call (summed over all ranks)
+     calls         MB   seconds  name
+     22897       0.18     0.057  MPI_Allreduce
+
+By location (summed over all ranks)
+     calls         MB   seconds  name
+     22726       0.18     0.057  MPI_Allreduce in ComputeDotProduct_ref <- CG
+       151       0.00     0.000  MPI_Allreduce in ComputeDotProduct_ref <- CG_ref
+         1       0.00     0.000  MPI_Allreduce in GenerateProblem_ref <- main
+         6       0.00     0.000  MPI_Allreduce in ComputeDotProduct_ref <- TestSymmetry
+         3       0.00     0.000  MPI_Allreduce in GenerateProblem_ref <- GenerateCoarseProblem
+         2       0.00     0.000  MPI_Allreduce in ComputeResidual <- TestSymmetry
+         4       0.00     0.000  MPI_Allreduce in CheckProblem <- main
+         3       0.00     0.000  MPI_Allreduce in ReportResults <- main
+         1       0.00     0.000  MPI_Allreduce in main <- unknown

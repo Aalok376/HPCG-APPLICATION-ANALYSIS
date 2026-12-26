@@ -1,0 +1,28 @@
+Rank   Total(s)   MPI(s)   Compute(s)   MPI %
+   0      33.10     2.91        30.18     8.8
+   1      33.10     3.01        30.09     9.1
+
+By MPI call (summed over all ranks)
+     calls         MB   seconds  name
+    115016     425.45     3.621  MPI_Send
+     31612       0.25     2.114  MPI_Allreduce
+    115016     425.45     0.134  MPI_Irecv
+    115016       0.00     0.053  MPI_Wait
+
+By location (summed over all ranks)
+     calls         MB   seconds  name
+     31270       0.25     2.071  MPI_Allreduce in ComputeDotProduct_ref <- CG
+     41992     199.79     2.027  MPI_Send in ExchangeHalo <- ComputeSPMV_ref
+     73024     225.67     1.594  MPI_Send in ExchangeHalo <- ComputeSYMGS_ref
+     41992     199.79     0.071  MPI_Irecv in ExchangeHalo <- ComputeSPMV_ref
+     73024     225.67     0.063  MPI_Irecv in ExchangeHalo <- ComputeSYMGS_ref
+       302       0.00     0.039  MPI_Allreduce in ComputeDotProduct_ref <- CG_ref
+     73024       0.00     0.039  MPI_Wait in ExchangeHalo <- ComputeSYMGS_ref
+     41992       0.00     0.014  MPI_Wait in ExchangeHalo <- ComputeSPMV_ref
+         2       0.00     0.002  MPI_Allreduce in GenerateProblem_ref <- main
+         8       0.00     0.001  MPI_Allreduce in CheckProblem <- main
+         6       0.00     0.000  MPI_Allreduce in GenerateProblem_ref <- GenerateCoarseProblem
+        12       0.00     0.000  MPI_Allreduce in ComputeDotProduct_ref <- TestSymmetry
+         6       0.00     0.000  MPI_Allreduce in ReportResults <- main
+         4       0.00     0.000  MPI_Allreduce in ComputeResidual <- TestSymmetry
+         2       0.00     0.000  MPI_Allreduce in main <- unknown
