@@ -1,0 +1,7 @@
+hpcg/
+*.so
+profile_rank*.csv
+HPCG-Benchmark*.txt
+hpcg2*.txt
+report.txt
+*.zip
